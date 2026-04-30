@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Al-LatiifCare Aesthetics | Complete POS System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        /* Main Container */
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+
+        /* Auth Screen */
+        .auth-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 48px;
+            padding: 48px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .auth-card h1 {
+            font-size: 28px;
+            color: #065f46;
+            margin-bottom: 8px;
+        }
+
+        .auth-card .subtitle {
+            color: #6b7280;
+            margin-bottom: 32px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 12px 0;
+            border: 2px solid #e5e7eb;
+            border-radius: 24px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #065f46, #10b981);
+            color: white;
+            border: none;
+            border-radius: 32px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Main App Header */
+        .app-header {
+            background: linear-gradient(135deg, #065f46, #047857);
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #fbbf24;
+        }
+
+        .user-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .role-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-layout {
+            display: flex;
+            min-height: 85vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #f9fafb;
+            border-right: 1px solid #e5e7eb;
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            width: 100%;
+            text-align: left;
+            padding: 14px 24px;
+            background: transparent;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-item:hover {
+            background: #f3f4f6;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, #d1fae5 0%, #a7f3d0 100%);
+            border-left: 4px solid #10b981;
+            color: #065f46;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 28px;
+            overflow-y: auto;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        /* Cards and Components */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .card h3 {
+            color: #065f46;
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #bbf7d0;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #065f46;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f9fafb;
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        button, .btn {
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        input, select, textarea {
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .product-card {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            border-color: #10b981;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .cart-item {
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                display: flex;
+                overflow-x: auto;
+            }
+            .nav-item {
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+    // ============= DATA STORAGE =============
+    let currentUser = null;
+    
+    // Default users
+    let users = [
+        { id: 1, username: "admin", password: "admin123", fullName: "Admin User", role: "admin", isActive: true },
+        { id: 2, username: "manager", password: "manager123", fullName: "Manager User", role: "manager", isActive: true },
+        { id: 3, username: "cashier", password: "cashier123", fullName: "Cashier User", role: "cashier", isActive: true }
+    ];
+    
+    // Products with expiry tracking
+    let products = [
+        { id: 1, barcode: "8901234567890", name: "Hydrating Facial Cream", category: "Skincare", costPrice: 25, sellingPrice: 65, stock: 45, minStock: 10, unit: "piece", expiryDate: "2025-06-30", isActive: true },
+        { id: 2, barcode: "8901234567891", name: "Vitamin C Serum 30ml", category: "Serum", costPrice: 35, sellingPrice: 89, stock: 23, minStock: 8, unit: "piece", expiryDate: "2025-04-15", isActive: true },
+        { id: 3, barcode: "8901234567892", name: "Rose Water Toner", category: "Toner", costPrice: 12, sellingPrice: 35, stock: 67, minStock: 15, unit: "piece", expiryDate: "2026-01-20", isActive: true },
+        { id: 4, barcode: "8901234567893", name: "Retinol Night Oil", category: "Serum", costPrice: 42, sellingPrice: 99, stock: 12, minStock: 5, unit: "piece", expiryDate: "2025-02-28", isActive: true },
+        { id: 5, barcode: "8901234567894", name: "SPF 50 Sunscreen", category: "Sun Care", costPrice: 18, sellingPrice: 45, stock: 34, minStock: 10, unit: "piece", expiryDate: "2025-08-10", isActive: true },
+        { id: 6, barcode: "8901234567895", name: "Hyaluronic Acid", category: "Serum", costPrice: 38, sellingPrice: 85, stock: 18, minStock: 6, unit: "piece", expiryDate: "2025-05-20", isActive: true },
+        { id: 7, barcode: "8901234567896", name: "Niacinamide Cream", category: "Skincare", costPrice: 22, sellingPrice: 55, stock: 29, minStock: 8, unit: "piece", expiryDate: "2025-09-01", isActive: true },
+        { id: 8, name: "Facial Kit - Gold", category: "Kit", costPrice: 85, sellingPrice: 199, stock: 8, minStock: 3, unit: "kit", expiryDate: "2025-12-31", isActive: true }
+    ];
+    
+    // Suppliers
+    let suppliers = [
+        { id: 1, name: "BeautySource Ltd", contactPerson: "Ahmed Khan", phone: "+254700123456", email: "info@beautysource.com", address: "Nairobi, Kenya", balance: 2500 },
+        { id: 2, name: "Aesthetic Pharma", contactPerson: "Sarah Wilson", phone: "+254711234567", email: "orders@aestheticpharma.com", address: "Mombasa, Kenya", balance: 1800 }
+    ];
+    
+    // Purchase orders
+    let purchaseOrders = [
+        { id: 1, poNumber: "PO-001", supplierId: 1, orderDate: "2024-01-15", totalAmount: 4500, status: "received", items: [] },
+        { id: 2, poNumber: "PO-002", supplierId: 2, orderDate: "2024-01-20", totalAmount: 3200, status: "received", items: [] }
+    ];
+    
+    // Sales transactions
+    let sales = [
+        { id: 1, invoiceNumber: "INV-001", cashierId: 3, customerName: "Walk-in Customer", customerPhone: "", subtotal: 199, taxAmount: 31.84, discountAmount: 0, totalAmount: 230.84, paymentMethod: "cash", date: "2024-01-20T10:30:00", items: [] },
+        { id: 2, invoiceNumber: "INV-002", cashierId: 3, customerName: "Aisha Mohammed", customerPhone: "+254722123456", subtotal: 299, taxAmount: 47.84, discountAmount: 20, totalAmount: 326.84, paymentMethod: "mpesa", date: "2024-01-21T14:15:00", items: [] }
+    ];
+    
+    // Shifts
+    let shifts = [];
+    
+    // Login logs
+    let loginLogs = [];
+    
+    // Current cart for POS
+    let currentCart = [];
+    
+    // Helper function to save to localStorage
+    function saveToLocalStorage() {
+        const data = { users, products, suppliers, purchaseOrders, sales, shifts, loginLogs };
+        localStorage.setItem("alLatiifcareData", JSON.stringify(data));
+    }
+    
+    // Load from localStorage
+    function loadFromLocalStorage() {
+        const saved = localStorage.getItem("alLatiifcareData");
+        if (saved) {
+            try {
+                const data = JSON.parse(saved);
+                users = data.users || users;
+                products = data.products || products;
+                suppliers = data.suppliers || suppliers;
+                purchaseOrders = data.purchaseOrders || purchaseOrders;
+                sales = data.sales || sales;
+                shifts = data.shifts || shifts;
+                loginLogs = data.loginLogs || loginLogs;
+            } catch(e) {}
+        }
+    }
+    
+    loadFromLocalStorage();
+    
+    // Helper functions
+    function generateId(arr) {
+        return arr.length > 0 ? Math.max(...arr.map(i => i.id)) + 1 : 1;
+    }
+    
+    function formatCurrency(amount) {
+        return `KES ${amount.toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+    
+    function formatDate(dateString) {
+        return new Date(dateString).toLocaleString();
+    }
+    
+    // Check expiry alerts
+    function getExpiringProducts(days = 30) {
+        const today = new Date();
+        const futureDate = new Date();
+        futureDate.setDate(today.getDate() + days);
+        return products.filter(p => {
+            if (!p.expiryDate) return false;
+            const expiry = new Date(p.expiryDate);
+            return expiry <= futureDate && expiry >= today;
+        });
+    }
+    
+    function getLowStockProducts() {
+        return products.filter(p => p.stock <= p.minStock);
+    }
+    
+    // ============= REACTIVE UI RENDERING =============
+    let currentView = "dashboard";
+    
+    function renderApp() {
+        if (!currentUser) {
+            renderLoginScreen();
+        } else {
+            renderMainApp();
+        }
+    }
+    
+    function renderLoginScreen() {
+        const root = document.getElementById('root');
+        root.innerHTML = `
+            <div class="auth-screen">
+                <div class="auth-card">
+                    <div style="font-size: 48px; margin-bottom: 16px;">💆</div>
+                    <h1>Al-LatiifCare</h1>
+                    <div class="subtitle">Aesthetics POS System</div>
+                    <input type="text" id="loginUsername" class="login-input" placeholder="Username" value="admin">
+                    <input type="password" id="loginPassword" class="login-input" placeholder="Password" value="admin123">
+                    <button class="login-btn" onclick="handleLogin()">🔐 Login to Dashboard</button>
+                    <div style="margin-top: 20px; font-size: 12px; color: #9ca3af;">
+                        Demo Accounts:<br>
+                        admin/admin123 | manager/manager123 | cashier/cashier123
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    window.handleLogin = function() {
+        const username = document.getElementById('loginUsername').value;
+        const password = document.getElementById('loginPassword').value;
+        const user = users.find(u => u.username === username && u.password === password && u.isActive);
+        
+        if (user) {
+            currentUser = { ...user };
+            loginLogs.push({
+                id: generateId(loginLogs),
+                userId: user.id,
+                username: user.username,
+                loginTime: new Date().toISOString(),
+                ip: "client"
+            });
+            saveToLocalStorage();
+            renderApp();
+        } else {
+            alert("Invalid credentials! Use admin/admin123");
+        }
+    };
+    
+    window.handleLogout = function() {
+        currentUser = null;
+        currentCart = [];
+        renderApp();
+    };
+    
+    function hasPermission(requiredRole) {
+        if (!currentUser) return false;
+        if (requiredRole === 'admin') return currentUser.role === 'admin';
+        if (requiredRole === 'manager') return ['admin', 'manager'].includes(currentUser.role);
+        return true;
+    }
+    
+    function renderMainApp() {
+        const root = document.getElementById('root');
+        root.innerHTML = `
+            <div class="app-container">
+                <div class="app-header">
+                    <div class="logo">💆 Al-LatiifCare <span>Aesthetics</span></div>
+                    <div class="user-info">
+                        <span>👤 ${currentUser.fullName}</span>
+                        <span class="role-badge">${currentUser.role.toUpperCase()}</span>
+                        <button class="logout-btn" onclick="handleLogout()">🚪 Logout</button>
+                    </div>
+                </div>
+                <div class="dashboard-layout">
+                    <div class="sidebar">
+                        <button class="nav-item ${currentView === 'dashboard' ? 'active' : ''}" onclick="changeView('dashboard')">📊 Dashboard</button>
+                        <button class="nav-item ${currentView === 'pos' ? 'active' : ''}" onclick="changeView('pos')">🛒 POS / Sales</button>
+                        <button class="nav-item ${currentView === 'cashier' ? 'active' : ''}" onclick="changeView('cashier')">💰 Cashier Summary</button>
+                        <button class="nav-item ${currentView === 'inventory' ? 'active' : ''}" onclick="changeView('inventory')">📦 Inventory & Stock</button>
+                        <button class="nav-item ${currentView === 'purchases' ? 'active' : ''}" onclick="changeView('purchases')">🧾 Purchases & Suppliers</button>
+                        ${hasPermission('manager') ? `<button class="nav-item ${currentView === 'reports' ? 'active' : ''}" onclick="changeView('reports')">📈 Manager Reports</button>` : ''}
+                        ${hasPermission('admin') ? `<button class="nav-item ${currentView === 'users' ? 'active' : ''}" onclick="changeView('users')">👥 User Management</button>` : ''}
+                    </div>
+                    <div class="main-content" id="mainContent">
+                        Loading...
+                    </div>
+                </div>
+            </div>
+        `;
+        renderCurrentView();
+    }
+    
+    window.changeView = function(view) {
+        currentView = view;
+        renderMainApp();
+    };
+    
+    function renderCurrentView() {
+        const container = document.getElementById('mainContent');
+        if (!container) return;
+        
+        switch(currentView) {
+            case 'dashboard':
+                renderDashboard(container);
+                break;
+            case 'pos':
+                renderPOS(container);
+                break;
+            case 'cashier':
+                renderCashierSummary(container);
+                break;
+            case 'inventory':
+                renderInventory(container);
+                break;
+            case 'purchases':
+                renderPurchases(container);
+                break;
+            case 'reports':
+                renderReports(container);
+                break;
+            case 'users':
+                renderUserManagement(container);
+                break;
+        }
+    }
+    
+    function renderDashboard(container) {
+        const totalSales = sales.reduce((sum, s) => sum + s.totalAmount, 0);
+        const todaySales = sales.filter(s => new Date(s.date).toDateString() === new Date().toDateString()).reduce((sum, s) => sum + s.totalAmount, 0);
+        const lowStock = getLowStockProducts();
+        const expiring = getExpiringProducts(30);
+        
+        container.innerHTML = `
+            <h2 style="color: #065f46; margin-bottom: 24px;">📊 Dashboard Overview</h2>
+            <div class="grid-3">
+                <div class="stat-card">
+                    <div style="font-size: 32px; margin-bottom: 8px;">💰</div>
+                    <div class="stat-number">${formatCurrency(totalSales)}</div>
+                    <div>Total Sales (All Time)</div>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 32px; margin-bottom: 8px;">📅</div>
+                    <div class="stat-number">${formatCurrency(todaySales)}</div>
+                    <div>Today's Sales</div>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 32px; margin-bottom: 8px;">📦</div>
+                    <div class="stat-number">${products.length}</div>
+                    <div>Active Products</div>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>⚠️ Low Stock Alerts</h3>
+                    ${lowStock.length > 0 ? lowStock.map(p => `
+                        <div style="display: flex; justify-content: space-between; padding: 10px; background: #fef3c7; margin-bottom: 8px; border-radius: 12px;">
+                            <span>${p.name}</span>
+                            <span style="color: #dc2626;">Stock: ${p.stock} left</span>
+                        </div>
+                    `).join('') : '<p style="color: #10b981;">✓ All products have sufficient stock</p>'}
+                </div>
+                <div class="card">
+                    <h3>⏰ Expiring Soon (30 days)</h3>
+                    ${expiring.length > 0 ? expiring.map(p => `
+                        <div style="display: flex; justify-content: space-between; padding: 10px; background: #fed7aa; margin-bottom: 8px; border-radius: 12px;">
+                            <span>${p.name}</span>
+                            <span>Expires: ${p.expiryDate}</span>
+                        </div>
+                    `).join('') : '<p style="color: #10b981;">✓ No products expiring soon</p>'}
+                </div>
+            </div>
+            <div class="card">
+                <h3>🔄 Recent Sales</h3>
+                <table>
+                    <thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Amount</th><th>Payment</th></tr></thead>
+                    <tbody>
+                        ${sales.slice(-5).reverse().map(s => `
+                            <tr>
+                                <td>${s.invoiceNumber}</td>
+                                <td>${formatDate(s.date)}</td>
+                                <td>${s.customerName}</td>
+                                <td>${formatCurrency(s.totalAmount)}</td>
+                                <td>${s.paymentMethod}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+    
+    function renderPOS(container) {
+        const subtotal = currentCart.reduce((sum, item) => sum + (item.sellingPrice * item.quantity), 0);
+        const tax = subtotal * 0.16;
+        const total = subtotal + tax;
+        
+        container.innerHTML = `
+            <div class="grid-2">
+                <div>
+                    <div class="card">
+                        <h3>🔍 Search Products</h3>
+                        <div style="display: flex; gap: 12px;">
+                            <input type="text" id="searchProduct" placeholder="Search by name or barcode..." style="flex: 1;">
+                            <button class="btn-primary" onclick="searchProducts()">Search</button>
+                        </div>
+                        <div id="productList" class="product-grid" style="margin-top: 20px; max-height: 400px;">
+                            ${products.filter(p => p.isActive && p.stock > 0).slice(0, 12).map(p => `
+                                <div class="product-card" onclick="addToCart(${p.id})">
+                                    <div style="font-weight: bold;">${p.name}</div>
+                                    <div style="color: #10b981; font-weight: bold;">${formatCurrency(p.sellingPrice)}</div>
+                                    <div style="font-size: 12px; color: #6b7280;">Stock: ${p.stock}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card">
+                        <h3>🛒 Current Sale</h3>
+                        <div style="max-height: 350px; overflow-y: auto;">
+                            ${currentCart.length === 0 ? '<p style="text-align: center; color: #9ca3af;">Cart is empty</p>' : 
+                                currentCart.map((item, idx) => `
+                                    <div class="cart-item">
+                                        <div style="display: flex; justify-content: space-between;">
+                                            <span><strong>${item.name}</strong></span>
+                                            <button onclick="removeFromCart(${idx})" style="background: none; color: #dc2626; font-size: 20px;">✕</button>
+                                        </div>
+                                        <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                                            <div>
+                                                <button onclick="updateCartQty(${idx}, ${item.quantity - 1})" style="background: #e5e7eb; padding: 4px 10px;">-</button>
+                                                <span style="margin: 0 12px;">${item.quantity}</span>
+                                                <button onclick="updateCartQty(${idx}, ${item.quantity + 1})" style="background: #e5e7eb; padding: 4px 10px;">+</button>
+                                            </div>
+                                            <span>${formatCurrency(item.sellingPrice * item.quantity)}</span>
+                                        </div>
+                                    </div>
+                                `).join('')
+                            }
+                        </div>
+                        <hr style="margin: 16px 0;">
+                        <div><strong>Subtotal:</strong> <span style="float: right;">${formatCurrency(subtotal)}</span></div>
+                        <div><strong>Tax (16%):</strong> <span style="float: right;">${formatCurrency(tax)}</span></div>
+                        <div style="font-size: 20px; margin-top: 12px;"><strong>Total:</strong> <span style="float: right; color: #065f46;">${formatCurrency(total)}</span></div>
+                        
+                        <div style="margin-top: 20px;">
+                            <label>Customer Name:</label>
+                            <input type="text" id="customerName" placeholder="Walk-in Customer" style="width: 100%; margin-top: 5px;">
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <label>Payment Method:</label>
+                            <select id="paymentMethod" style="width: 100%; margin-top: 5px;">
+                                <option value="cash">💵 Cash</option>
+                                <option value="card">💳 Card</option>
+                                <option value="mpesa">📱 M-Pesa</option>
+                                <option value="insurance">🏥 Insurance</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" onclick="completeSale()" style="width: 100%; margin-top: 20px; padding: 14px;">✅ Complete Sale</button>
+                        <button onclick="clearCart()" style="width: 100%; margin-top: 10px; background: #6b7280; color: white;">🗑️ Clear Cart</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    window.searchProducts = function() {
+        const searchTerm = document.getElementById('searchProduct').value.toLowerCase();
+        const filtered = products.filter(p => 
+            p.isActive && 
+            (p.name.toLowerCase().includes(searchTerm) || 
+             (p.barcode && p.barcode.includes(searchTerm)))
+        );
+        const productList = document.getElementById('productList');
+        if (productList) {
+            productList.innerHTML = filtered.map(p => `
+                <div class="product-card" onclick="addToCart(${p.id})">
+                    <div style="font-weight: bold;">${p.name}</div>
+                    <div style="color: #10b981; font-weight: bold;">${formatCurrency(p.sellingPrice)}</div>
+                    <div style="font-size: 12px; color: #6b7280;">Stock: ${p.stock}</div>
+                </div>
+            `).join('');
+        }
+    };
+    
+    window.addToCart = function(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product || product.stock <= 0) {
+            alert("Product out of stock!");
+            return;
+        }
+        const existing = currentCart.find(item => item.id === productId);
+        if (existing) {
+            if (existing.quantity + 1 > product.stock) {
+                alert(`Only ${product.stock} items available`);
+                return;
+            }
+            existing.quantity++;
+        } else {
+            currentCart.push({ ...product, quantity: 1 });
+        }
+        renderCurrentView();
+    };
+    
+    window.removeFromCart = function(index) {
+        currentCart.splice(index, 1);
+        renderCurrentView();
+    };
+    
+    window.updateCartQty = function(index, newQty) {
+        if (newQty < 1) {
+            currentCart.splice(index, 1);
+        } else {
+            const product = products.find(p => p.id === currentCart[index].id);
+            if (newQty > product.stock) {
+                alert(`Only ${product.stock} items available`);
+                return;
+            }
+            currentCart[index].quantity = newQty;
+        }
+        renderCurrentView();
+    };
+    
+    window.clearCart = function() {
+        currentCart = [];
+        renderCurrentView();
+    };
+    
+    window.completeSale = function() {
+        if (currentCart.length === 0) {
+            alert("Cart is empty!");
+            return;
+        }
+        
+        const customerName = document.getElementById('customerName')?.value || "Walk-in Customer";
+        const paymentMethod = document.getElementById('paymentMethod')?.value || "cash";
+        
+        const subtotal = currentCart.reduce((sum, item) => sum + (item.sellingPrice * item.quantity), 0);
+        const tax = subtotal * 0.16;
+        const total = subtotal + tax;
+        
+        // Update stock
+        for (const item of currentCart) {
+            const product = products.find(p => p.id === item.id);
+            if (product) {
+                product.stock -= item.quantity;
+            }
+        }
+        
+        const sale = {
+            id: generateId(sales),
+            invoiceNumber: `INV-${String(sales.length + 1).padStart(3, '0')}`,
+            cashierId: currentUser.id,
+            customerName: customerName,
+            customerPhone: "",
+            subtotal: subtotal,
+            taxAmount: tax,
+            discountAmount: 0,
+            totalAmount: total,
+            paymentMethod: paymentMethod,
+            date: new Date().toISOString(),
+            items: currentCart.map(i => ({ productId: i.id, name: i.name, quantity: i.quantity, price: i.sellingPrice }))
+        };
+        
+        sales.push(sale);
+        saveToLocalStorage();
+        currentCart = [];
+        
+        alert(`✅ Sale Complete!\nInvoice: ${sale.invoiceNumber}\nTotal: ${formatCurrency(total)}\nPayment: ${paymentMethod}`);
+        
+        // Print receipt
+        printReceipt(sale);
+        renderCurrentView();
+    };
+    
+    function printReceipt(sale) {
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+            <html>
+            <head><title>Receipt - Al-LatiifCare</title>
+            <style>
+                body { font-family: monospace; padding: 20px; text-align: center; }
+                .header { border-bottom: 1px dashed #000; margin-bottom: 15px; }
+                .items { text-align: left; margin: 15px 0; }
+                .total { border-top: 1px dashed #000; margin-top: 15px; padding-top: 10px; }
+            </style>
+            </head>
+            <body>
+                <div class="header">
+                    <h2>💆 Al-LatiifCare Aesthetics</h2>
+                    <p>${new Date().toLocaleString()}</p>
+                    <p>Invoice: ${sale.invoiceNumber}</p>
+                    <p>Cashier: ${currentUser.fullName}</p>
+                </div>
+                <div class="items">
+                    <table width="100%">
+                        <tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+                        ${sale.items.map(i => `
+                            <tr>
+                                <td>${i.name}</td>
+                                <td>${i.quantity}</td>
+                                <td>${formatCurrency(i.price)}</td>
+                                <td>${formatCurrency(i.price * i.quantity)}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+                </div>
+                <div class="total">
+                    <p>Subtotal: ${formatCurrency(sale.subtotal)}</p>
+                    <p>Tax (16%): ${formatCurrency(sale.taxAmount)}</p>
+                    <p><strong>Total: ${formatCurrency(sale.totalAmount)}</strong></p>
+                    <p>Payment: ${sale.paymentMethod}</p>
+                </div>
+                <p>Thank you for choosing Al-LatiifCare!</p>
+                <p>💚 Stay Beautiful 💚</p>
+            </body>
+            </html>
+        `);
+        printWindow.print();
+    }
+    
+    function renderCashierSummary(container) {
+        let userSales = sales;
+        if (currentUser.role === 'cashier') {
+            userSales = sales.filter(s => s.cashierId === currentUser.id);
+        }
+        const totalAmount = userSales.reduce((sum, s) => sum + s.totalAmount, 0);
+        
+        container.innerHTML = `
+            <div class="card">
+                <h3>💰 Cashier Sales Summary</h3>
+                <div style="font-size: 36px; color: #065f46; margin: 20px 0;">${formatCurrency(totalAmount)}</div>
+                <div>Total Transactions: ${userSales.length}</div>
+                <hr>
+                <h4>📋 Transaction History</h4>
+                <table>
+                    <thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Amount</th><th>Payment</th></tr></thead>
+                    <tbody>
+                        ${userSales.slice().reverse().map(s => `
+                            <tr>
+                                <td>${s.invoiceNumber}</td>
+                                <td>${formatDate(s.date)}</td>
+                                <td>${s.customerName}</td>
+                                <td>${formatCurrency(s.totalAmount)}</td>
+                                <td>${s.paymentMethod}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+    
+    function renderInventory(container) {
+        container.innerHTML = `
+            <div class="card">
+                <h3>📦 Stock Inventory</h3>
+                <button class="btn-primary" onclick="showAddProductModal()" style="margin-bottom: 20px;">➕ Add New Product</button>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr><th>Name</th><th>Barcode</th><th>Stock</th><th>Min Stock</th><th>Selling Price</th><th>Expiry Date</th><th>Status</th><th>Action</th></tr>
+                        </thead>
+                        <tbody>
+                            ${products.map(p => `
+                                <tr>
+                                    <td>${p.name}</td>
+                                    <td>${p.barcode || '-'}</td>
+                                    <td>${p.stock}</td>
+                                    <td>${p.minStock}</td>
+                                    <td>${formatCurrency(p.sellingPrice)}</td>
+                                    <td>${p.expiryDate || '-'}</td>
+                                    <td>${p.stock <= p.minStock ? '<span style="color: #dc2626;">⚠️ Low Stock</span>' : '<span style="color: #10b981;">✓ OK</span>'}</td>
+                                    <td><button class="btn-primary" onclick="adjustStock(${p.id})" style="padding: 4px 12px;">Adjust</button></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    }
+    
+    window.showAddProductModal = function() {
+        const name = prompt("Enter product name:");
+        if (!name) return;
+        const price = parseFloat(prompt("Enter selling price (KES):"));
+        if (isNaN(price)) return;
+        const stock = parseInt(prompt("Enter initial stock:"));
+        
+        const newProduct = {
+            id: generateId(products),
+            name: name,
+            sellingPrice: price,
+            costPrice: price * 0.5,
+            stock: stock || 0,
+            minStock: 10,
+            category: "General",
+            isActive: true,
+            expiryDate: ""
+        };
+        products.push(newProduct);
+        saveToLocalStorage();
+        renderCurrentView();
+        alert("Product added successfully!");
+    };
+    
+    window.adjustStock = function(productId) {
+        const product = products.find(p => p.id === productId);
+        const newStock = parseInt(prompt(`Current stock: ${product.stock}\nEnter new stock quantity:`));
+        if (!isNaN(newStock) && newStock >= 0) {
+            product.stock = newStock;
+            saveToLocalStorage();
+            renderCurrentView();
+            alert("Stock updated!");
+        }
+    };
+    
+    function renderPurchases(container) {
+        container.innerHTML = `
+            <div class="grid-2">
+                <div class="card">
+                    <h3>📋 Suppliers</h3>
+                    <table>
+                        <thead><tr><th>Name</th><th>Contact</th><th>Balance</th></tr></thead>
+                        <tbody>
+                            ${suppliers.map(s => `
+                                <tr>
+                                    <td>${s.name}</td>
+                                    <td>${s.phone}</td>
+                                    <td>${formatCurrency(s.balance)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    <button class="btn-primary" onclick="addSupplier()" style="margin-top: 20px;">➕ Add Supplier</button>
+                </div>
+                <div class="card">
+                    <h3>🛒 Purchase Orders</h3>
+                    <table>
+                        <thead><tr><th>PO Number</th><th>Supplier</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+                        <tbody>
+                            ${purchaseOrders.map(po => {
+                                const supplier = suppliers.find(s => s.id === po.supplierId);
+                                return `
+                                    <tr>
+                                        <td>${po.poNumber}</td>
+                                        <td>${supplier?.name || 'Unknown'}</td>
+                                        <td>${po.orderDate}</td>
+                                        <td>${formatCurrency(po.totalAmount)}</td>
+                                        <td>${po.status}</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                    <button class="btn-primary" onclick="createPurchaseOrder()" style="margin-top: 20px;">📦 New Purchase Order</button>
+                </div>
+            </div>
+        `;
+    }
+    
+    window.addSupplier = function() {
+        const name = prompt("Supplier name:");
+        if (!name) return;
+        const phone = prompt("Phone number:");
+        suppliers.push({
+            id: generateId(suppliers),
+            name: name,
+            phone: phone,
+            email: "",
+            balance: 0
+        });
+        saveToLocalStorage();
+        renderCurrentView();
+        alert("Supplier added!");
+    };
+    
+    window.createPurchaseOrder = function() {
+        alert("Purchase order feature: Select products and quantities to restock inventory.");
+        // Simplified - just add stock to a random product
+        const product = products[Math.floor(Math.random() * products.length)];
+        const qty = parseInt(prompt(`Restock ${product.name}\nEnter quantity:`));
+        if (!isNaN(qty) && qty > 0) {
+            product.stock += qty;
+            saveToLocalStorage();
+            alert(`Added ${qty} units to ${product.name}`);
+            renderCurrentView();
+        }
+    };
+    
+    function renderReports(container) {
+        if (!hasPermission('manager')) {
+            container.innerHTML = '<div class="card">🔒 Access Denied. Manager permissions required.</div>';
+            return;
+        }
+        
+        const totalSales = sales.reduce((sum, s) => sum + s.totalAmount, 0);
+        const totalCost = sales.reduce((sum, s) => {
+            const cost = s.items.reduce((c, item) => c + (item.price * 0.45 * item.quantity), 0);
+            return sum + cost;
+        }, 0);
+        const profit = totalSales - totalCost;
+        
+        container.innerHTML = `
+            <div class="grid-2">
+                <div class="card">
+                    <h3>💰 Profit Analysis</h3>
+                    <div>Total Revenue: ${formatCurrency(totalSales)}</div>
+                    <div>Estimated COGS: ${formatCurrency(totalCost)}</div>
+                    <div style="font-size: 28px; color: #065f46; margin-top: 16px;">Profit: ${formatCurrency(profit)}</div>
+                </div>
+                <div class="card">
+                    <h3>📊 Sales Statistics</h3>
+                    <div>Total Transactions: ${sales.length}</div>
+                    <div>Average Sale: ${formatCurrency(totalSales / (sales.length || 1))}</div>
+                    <div>Cash Sales: ${formatCurrency(sales.filter(s => s.paymentMethod === 'cash').reduce((sum, s) => sum + s.totalAmount, 0))}</div>
+                    <div>M-Pesa Sales: ${formatCurrency(sales.filter(s => s.paymentMethod === 'mpesa').reduce((sum, s) => sum + s.totalAmount, 0))}</div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>📜 Login History</h3>
+                <table>
+                    <thead><tr><th>User</th><th>Login Time</th></tr></thead>
+                    <tbody>
+                        ${loginLogs.slice().reverse().slice(0, 20).map(log => `
+                            <tr><td>${log.username}</td><td>${formatDate(log.loginTime)}</td></tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+    
+    function renderUserManagement(container) {
+        if (!hasPermission('admin')) {
+            container.innerHTML = '<div class="card">🔒 Admin access required.</div>';
+            return;
+        }
+        
+        container.innerHTML = `
+            <div class="card">
+                <h3>👥 User Management</h3>
+                <button class="btn-primary" onclick="addUser()" style="margin-bottom: 20px;">➕ Add New User</button>
+                <table>
+                    <thead><tr><th>Username</th><th>Full Name</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                        ${users.map(u => `
+                            <tr>
+                                <td>${u.username}</td>
+                                <td>${u.fullName}</td>
+                                <td>${u.role}</td>
+                                <td>${u.isActive ? '✅ Active' : '❌ Inactive'}</td>
+                                <td>
+                                    ${u.id !== currentUser.id ? `<button onclick="toggleUserStatus(${u.id})" class="btn-warning" style="padding: 4px 10px;">Toggle</button>` : '-'}
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+    
+    window.addUser = function() {
+        const username = prompt("Enter username:");
+        if (!username) return;
+        const fullName = prompt("Enter full name:");
+        const role = prompt("Enter role (admin/manager/cashier):");
+        const password = prompt("Enter password:");
+        
+        users.push({
+            id: generateId(users),
+            username: username,
+            password: password,
+            fullName: fullName,
+            role: role || 'cashier',
+            isActive: true
+        });
+        saveToLocalStorage();
+        renderCurrentView();
+        alert("User added!");
+    };
+    
+    window.toggleUserStatus = function(userId) {
+        const user = users.find(u => u.id === userId);
+        if (user) {
+            user.isActive = !user.isActive;
+            saveToLocalStorage();
+            renderCurrentView();
+        }
+    };
+    
+    // Initialize
+    renderApp();
+</script>
+</body>
+</html>
